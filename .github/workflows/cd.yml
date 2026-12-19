@@ -97,6 +97,8 @@ jobs:
           env:
             DOCKERHUB_USERNAME: ${{ secrets.DOCKERHUB_USERNAME }}
             APP_VERSION: ${{ github.ref_name }}
+            MYSQL_PASSWORD: ${{ secrets.MYSQL_PASSWORD }}
+            SECRET_KEY: ${{ secrets.SECRET_KEY }}
           run: |
             cd ansible
             ansible-playbook -i prod_hosts deploy_app.yml --private-key ~/.ssh/microblog_cd
