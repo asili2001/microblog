@@ -13,6 +13,8 @@
         content: |
             DOCKERHUB_USERNAME={{ lookup('ansible.builtin.env', 'DOCKERHUB_USERNAME') }}
             APP_VERSION={{ lookup('ansible.builtin.env', 'APP_VERSION') }}
+            SECRET_KEY={{ secret_key }}
+            DATABASE_URL={{ database_url }}
         owner: deploy
         group: deploy
         mode: "0600"

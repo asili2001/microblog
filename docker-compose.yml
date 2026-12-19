@@ -7,9 +7,13 @@ services:
         APP_VERSION: ${APP_VERSION:-unknown}
 
     image: ${DOCKERHUB_USERNAME}/microblog:${APP_VERSION}
-    
+
     ports:
       - "8000:5000"
+
+    environment:
+      SECRET_KEY: ${SECRET_KEY:?SECRET_KEY is required}
+      DATABASE_URL: ${DATABASE_URL:?DATABASE_URL is required}
 
     restart: unless-stopped
 

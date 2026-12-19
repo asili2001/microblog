@@ -32,3 +32,9 @@ certbot_staging: true
 
 mysql_database: microblog
 mysql_user: microblog
+
+mysql_password: "{{ lookup('ansible.builtin.env', 'MYSQL_PASSWORD') }}"
+
+secret_key: "{{ lookup('ansible.builtin.env', 'SECRET_KEY') }}"
+
+database_url: "mysql+pymysql://{{ mysql_user }}:{{ mysql_password | urlencode | replace('/', '%2F') }}@{{ domain_name }}:3306/{{ mysql_database }}"
