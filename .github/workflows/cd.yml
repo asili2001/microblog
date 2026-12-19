@@ -88,6 +88,7 @@ jobs:
           env:
             MYSQL_ROOT_PASSWORD: ${{ secrets.MYSQL_ROOT_PASSWORD }}
             MYSQL_PASSWORD: ${{ secrets.MYSQL_PASSWORD }}
+            SECRET_KEY: ${{ secrets.SECRET_KEY }}
           run: |
             cd ansible
             ansible-playbook -i prod_hosts deploy_db.yml --private-key ~/.ssh/microblog_cd

@@ -20,3 +20,6 @@ jobs:
 
     - name: Build and run Tests
       run: docker compose run --build --rm test
+      env:
+        SECRET_KEY: ci-test-key
+        DATABASE_URL: sqlite://
