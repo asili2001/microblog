@@ -27,6 +27,9 @@ class ProdConfig(Config):
     ENV = "production"
     DEBUG = False
 
+    SESSION_COOKIE_SECURE = True
+    SESSION_COOKIE_SAMESITE = "Lax"
+
 class DevConfig(Config):
     """Development configuration"""
     ENV = 'development' # Pointless attribut, needs to be set in environment
