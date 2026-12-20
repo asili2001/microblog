@@ -243,3 +243,8 @@ dockle: build-prod
 		-v /var/run/docker.sock:/var/run/docker.sock \
 		goodwithtech/dockle:v0.4.15 \
 		--ignore DKL-DI-0004 --exit-code 1 $(PROD_IMAGE)
+
+.PHONY: bandit
+bandit:
+	SECRET_KEY=ci-test-key DATABASE_URL=sqlite:// \
+		docker compose run --build --rm test python -m bandit -r app
