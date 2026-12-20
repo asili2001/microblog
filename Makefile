@@ -216,3 +216,23 @@ install-deploy:
 	${pip} install -r requirements/deploy.txt
 	cd ansible && ansible-galaxy install -r requirements.yml --force
 	${pip} install -r ~/.ansible/collections/ansible_collections/azure/azcollection/requirements.txt
+
+PROD_IMAGE := microblog:prod
+TRIVY_IMAGE := aquasec/trivy:0.75.0
+TRIVY_FLAGS := --cache-dir /cache --scanners vuln,secret,misconfig \
+	--severity HIGH,CRITICAL --exit-code 1 --no-progress --timeout 10m
+
+.PHONY: build-prod
+build-prod:
+	docker build --pull -f docker/Dockerfile_prod -t $(PROD_IMAGE) .
+
+.PHONY: trivy-image
+trivy-image: build-prod
+	docker run --rm -v /var/run/docker.sock:/var/run/docker.sock \
+		-v trivy-cache:/cache $(TRIVY_IMAGE) image $(TRIVY_FLAGS) $(PROD_IMAGE)
+
+.PHONY: trivy-fs
+trivy-fs:
+	docker run --rm -v "$(CURDIR)":/repo:ro -v trivy-cache:/cache \
+		-w /repo $(TRIVY_IMAGE) fs $(TRIVY_FLAGS) \
+		--ignorefile /repo/.trivyignore.yaml --skip-dirs .venv,venv .
