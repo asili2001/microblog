@@ -1,0 +1,14 @@
+---
+- import_playbook: gather_instances.yml
+
+- name: Verify discovered instances
+  hosts: local
+  gather_facts: false
+  tasks:
+    - name: Check that all expected servers were discovered
+      ansible.builtin.assert:
+        that:
+          - groups.get('appserver', []) | length == 2
+          - groups.get('loadbalancer', []) | length == 1
+
+- import_playbook: security_groups.yml
