@@ -1,4 +1,4 @@
-FROM python:3.8-alpine
+FROM python:3.12.15-alpine3.24
 
 WORKDIR /home/microblog
 
@@ -6,7 +6,7 @@ WORKDIR /home/microblog
 ENV PYTHONDONTWRITEBYTECODE=1
 
 # Install make
-RUN apk add --no-cache make=4.4.1-r2
+RUN apk add --no-cache make=4.4.1-r4
 
 # Install test dependencies
 COPY requirements requirements
