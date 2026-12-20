@@ -1,0 +1,28 @@
+name: Microblog Security
+
+on:
+  push:
+    branches:
+      - '**'
+  workflow_call:
+
+permissions:
+  contents: read
+
+jobs:
+  security:
+    name: Run Security Checks
+    runs-on: ubuntu-24.04
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v6
+
+      - name: Scan with Trivy and Dockle
+        run: make trivy-image trivy-fs dockle
+
+      - name: Scan Python code with Bandit
+        run: make bandit
+        env:
+          DOCKERHUB_USERNAME: local
+          APP_VERSION: security-check
