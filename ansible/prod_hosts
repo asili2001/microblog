@@ -10,3 +10,7 @@ microblog.boksys.se
 
 [all:vars]
 ansible_user=deploy
+
+[devops:children]
+appserver
+loadbalancer
