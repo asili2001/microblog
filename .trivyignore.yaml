@@ -1,0 +1,5 @@
+misconfigurations:
+  - id: DS-0002
+    paths:
+      - ".devcontainer/Dockerfile"
+    statement: "The development container requires root startup for Docker access. VS Code uses the non-root dev user through remoteUser."

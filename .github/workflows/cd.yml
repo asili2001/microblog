@@ -13,9 +13,13 @@ jobs:
     name: Run CI Tests
     uses: ./.github/workflows/ci.yml
 
+  security:
+    name: Run Security Checks
+    uses: ./.github/workflows/security.yml
+
   build-and-push:
     name: Build and Push Docker Image
-    needs: test
+    needs: [test, security]
     runs-on: ubuntu-24.04
 
     steps:
