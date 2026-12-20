@@ -236,3 +236,10 @@ trivy-fs:
 	docker run --rm -v "$(CURDIR)":/repo:ro -v trivy-cache:/cache \
 		-w /repo $(TRIVY_IMAGE) fs $(TRIVY_FLAGS) \
 		--ignorefile /repo/.trivyignore.yaml --skip-dirs .venv,venv .
+
+.PHONY: dockle
+dockle: build-prod
+	docker run --rm \
+		-v /var/run/docker.sock:/var/run/docker.sock \
+		goodwithtech/dockle:v0.4.15 \
+		--ignore DKL-DI-0004 --exit-code 1 $(PROD_IMAGE)
