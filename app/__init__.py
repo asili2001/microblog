@@ -5,6 +5,7 @@ Factory for application
 import os
 import logging
 from logging.handlers import RotatingFileHandler
+from prometheus_flask_exporter import PrometheusMetrics
 from flask import Flask
 from flask.logging import default_handler
 from flask_sqlalchemy import SQLAlchemy
@@ -15,7 +16,6 @@ from flask_bootstrap import Bootstrap
 from app.config import ProdConfig, RequestFormatter
 
 
-
 db = SQLAlchemy()
 migrate = Migrate()
 login = LoginManager()
@@ -23,7 +23,7 @@ login.login_view = 'auth.login'
 login.login_message = 'Please log in to access this page.'
 bootstrap = Bootstrap()
 moment = Moment()
-
+metrics = PrometheusMetrics.for_app_factory()
 
 
 def create_app(config_class=ProdConfig):
@@ -38,6 +38,7 @@ def create_app(config_class=ProdConfig):
     login.init_app(app)
     moment.init_app(app)
     bootstrap.init_app(app)
+    metrics.init_app(app)
     
 
     #pylint: disable=wrong-import-position, cyclic-import, import-outside-toplevel

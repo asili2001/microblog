@@ -2,6 +2,10 @@
 #   docker compose -f docker-compose.yml -f monitoring/docker-compose.yml up -d --build prod prometheus alertmanager grafana
 # Paths are relative to the first file, docker-compose.yml in the root of the repo.
 services:
+  prod:
+    environment:
+      MONITORING_TEST_ENABLED: "true"
+
   prometheus:
     image: prom/prometheus:v3.15.0
     volumes:
