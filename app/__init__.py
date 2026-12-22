@@ -4,6 +4,7 @@ Factory for application
 
 import os
 import logging
+from prometheus_flask_exporter import PrometheusMetrics
 from logging.handlers import RotatingFileHandler
 from flask import Flask
 from flask.logging import default_handler
@@ -13,8 +14,6 @@ from flask_login import LoginManager
 from flask_moment import Moment
 from flask_bootstrap import Bootstrap
 from app.config import ProdConfig, RequestFormatter
-from prometheus_flask_exporter import PrometheusMetrics
-
 
 
 db = SQLAlchemy()
