@@ -4,8 +4,8 @@ Factory for application
 
 import os
 import logging
-from prometheus_flask_exporter import PrometheusMetrics
 from logging.handlers import RotatingFileHandler
+from prometheus_flask_exporter import PrometheusMetrics
 from flask import Flask
 from flask.logging import default_handler
 from flask_sqlalchemy import SQLAlchemy
