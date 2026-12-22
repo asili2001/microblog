@@ -13,6 +13,7 @@ from flask_login import LoginManager
 from flask_moment import Moment
 from flask_bootstrap import Bootstrap
 from app.config import ProdConfig, RequestFormatter
+from prometheus_flask_exporter import PrometheusMetrics
 
 
 
@@ -23,7 +24,7 @@ login.login_view = 'auth.login'
 login.login_message = 'Please log in to access this page.'
 bootstrap = Bootstrap()
 moment = Moment()
-
+metrics = PrometheusMetrics.for_app_factory()
 
 
 def create_app(config_class=ProdConfig):
@@ -38,6 +39,7 @@ def create_app(config_class=ProdConfig):
     login.init_app(app)
     moment.init_app(app)
     bootstrap.init_app(app)
+    metrics.init_app(app)
     
 
     #pylint: disable=wrong-import-position, cyclic-import, import-outside-toplevel
