@@ -27,11 +27,11 @@
       group: deploy
       mode: "0644"
 
--   name: Deploy Microblog web
+-   name: Deploy Microblog prod
     community.docker.docker_compose_v2:
         project_src: /home/deploy/microblog
         services:
-          - web
+          - prod
         state: present
         pull: always
         build: never
