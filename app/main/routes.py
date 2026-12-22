@@ -1,7 +1,7 @@
 """
 Contains routes for main purpose of app
 """
-from flask import render_template, flash, redirect, url_for, request, current_app
+from flask import abort, render_template, flash, redirect, url_for, request, current_app
 from flask_login import current_user, login_required
 from app import db
 from app.main.forms import EditProfileForm, PostForm
@@ -94,3 +94,11 @@ def verison():
     return current_app.config["APP_VERSION"], 200, {
         "Content-Type": "text/plain; charset=utf-8"
     }
+
+@bp.route('/monitoring-test-error')
+def monitoring_test_error():
+    """Generate an error for monitoring tests."""
+    if not current_app.config.get("MONITORING_TEST_ENABLED"):
+        abort(404)
+
+    abort(500)
