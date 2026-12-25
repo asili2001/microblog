@@ -1,0 +1,28 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: microblog-load-test
+spec:
+  activeDeadlineSeconds: 180
+  backoffLimit: 0
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: load-generator
+          image: busybox:1.37.0
+          command:
+            - /bin/sh
+            - -c
+            - |
+              end=$(($(date +%s) + 120))
+              worker() {
+                while [ "$(date +%s)" -lt "$end" ]; do
+                  wget -q -T 2 -O /dev/null http://microblog/login
+                  sleep 0.01
+                done
+              }
+              for i in 1 2 3 4; do
+                worker &
+              done
+              wait
