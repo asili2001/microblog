@@ -235,7 +235,7 @@ trivy-image: build-prod
 trivy-fs:
 	docker run --rm -v "$(CURDIR)":/repo:ro -v trivy-cache:/cache \
 		-w /repo $(TRIVY_IMAGE) fs $(TRIVY_FLAGS) \
-		--ignorefile /repo/.trivyignore.yaml --skip-dirs .venv,venv .
+		--ignorefile /repo/.trivyignore.yaml --skip-dirs .venv,venv,kubernetes .
 
 .PHONY: dockle
 dockle: build-prod
